@@ -10,5 +10,5 @@
   "keywords": [],
   "author": "Oskar Góra",
   "license": "ISC",
-  "type": "commonjs"
+  "type": "module"
 }
