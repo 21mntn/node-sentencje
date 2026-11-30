@@ -1,7 +1,7 @@
 {
   "name": "sentencje",
   "version": "1.0.0",
-  "description": "(opis)",
+  "description": "Serwer sentencji – laboratoria Node.js",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
