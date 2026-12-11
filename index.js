@@ -1,5 +1,6 @@
 import express from 'express';
 import fs from 'node:fs/promises';
+import { sledzenie } from './lib/sledzenie.js';
 
 const PORT = 3002;
 // 3000 mam zajety
@@ -12,17 +13,7 @@ async function wczytajSentencje() {
 
 app.use(express.static('public'));
 
-app.use((req, res, next) => {
-  console.log(`2. serwer: przyszło żądanie ${req.method} ${req.url}`);
-  res.on('finish', () => {
-    console.log(`3. serwer: odpowiedź wysłana, status ${res.statusCode}`);
-  });
-  next();
-});
-
-app.get('/api/powitanie', (req, res) => {
-  res.send('Witaj z Expressa!');
-});
+app.use(sledzenie);
 
 app.get('/api/sentencje', async (req, res) => {
   const sentencje = await wczytajSentencje();
